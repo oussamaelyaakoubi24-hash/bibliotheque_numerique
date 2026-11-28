@@ -14,11 +14,8 @@ class BookCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-      color: const Color(0xFF171F33),
-      shape: RoundedRectangleBorder(
-        // l7doud dyal lcard
-        borderRadius: BorderRadius.circular(16),
-      ),
+      color: const Color(0xFF171C2E),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(16),
@@ -27,9 +24,10 @@ class BookCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              AspectRatio(
-                aspectRatio: 3 / 4,
+              //text kaydir expand 3la 7sab tilifon
+              Expanded(
                 child: Container(
+                  width: double.infinity,
                   decoration: BoxDecoration(
                     color: const Color(0xFF222A3D),
                     borderRadius: BorderRadius.circular(12),
@@ -43,9 +41,7 @@ class BookCard extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(
-                height: 12,
-              ), // 2. عنوان الكتاب (بخط Literata ولون #E3E1ED)
+              const SizedBox(height: 12),
               Text(
                 title,
                 maxLines: 1,
@@ -58,8 +54,6 @@ class BookCard extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 4),
-
-              // 3. اسم الكاتب (بخط Plus Jakarta Sans ولون #C5C5D6)
               Text(
                 author,
                 maxLines: 1,

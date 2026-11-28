@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../domain/book_model.dart';
 import '../widgets/book_card.dart';
 
 class CatalogGrid extends StatelessWidget {
@@ -25,12 +26,41 @@ class CatalogGrid extends StatelessWidget {
             mainAxisSpacing: 12,
             childAspectRatio: 0.65,
           ),
-          itemCount: 4,
+          itemCount: sampleBooks.length,
           itemBuilder: (context, index) {
+            final book = sampleBooks[index];
             return BookCard(
-              title: 'Livre PDF ${index + 1}',
-              author: 'Auteur ${index + 1}',
-              onTap: () {},
+              title: book.title,
+              author: book.author,
+              onTap: () {
+                showModalBottomSheet(
+                  context: context,
+                  backgroundColor: const Color(0xFF171C2E),
+                  builder: (context) => Padding(
+                    padding: const EdgeInsets.all(20),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          book.title,
+                          style: const TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          '${book.author} • ${book.pages} pages',
+                          style: const TextStyle(color: Color(0xFF6F88FF)),
+                        ),
+                        const SizedBox(height: 12),
+                        Text(book.summary),
+                      ],
+                    ),
+                  ),
+                );
+              },
             );
           },
         ),

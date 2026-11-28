@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../widgets/catalog_grid.dart';
 import 'main_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -14,7 +15,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   final List<Widget> _pages = [
     const MainScreen(),
-    const Center(child: Text('books', style: TextStyle(fontSize: 22))),
+    const CatalogGrid(),
     const Center(child: Text('account', style: TextStyle(fontSize: 22))),
   ];
 
